@@ -1,36 +1,70 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SecureChats - Zero-Knowledge E2EE Messaging App
 
-## Getting Started
+A highly secure, real-time messaging application built with **Next.js 15**, **Supabase**, and the native **Web Cryptography API**. This project ensures that all messages are completely end-to-end encrypted (E2EE), meaning the server never sees your plaintext messages.
 
-First, run the development server:
+## Features
+- 🔒 **Zero-Knowledge Architecture:** Your private keys never leave your device. They are stored locally in `IndexedDB` and encrypted with a user-defined passphrase.
+- 🔑 **Hardware-Level Math:** Uses standard `ECDH P-256` for secure key exchange and `AES-256-GCM` for encrypting individual message payloads.
+- ⚡ **Real-time Sync & Presence:** Powered by Supabase Realtime for instant message delivery, live typing indicators, and online presence.
+- 🛡️ **Perfect Forward Secrecy (PFS):** Automatically generates a fresh, randomized cryptographic salt for every single message.
+- 🎨 **Modern Interface:** Built with Tailwind CSS and Next.js App Router for a gorgeous, responsive, glassmorphic UI.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Tech Stack
+- **Frontend Framework:** Next.js 15 (App Router, Server Components)
+- **Styling:** Tailwind CSS + Lucide Icons
+- **State Management:** Zustand
+- **Database & Auth:** Supabase (PostgreSQL, Row Level Security, Auth)
+- **Cryptography:** Native `window.crypto.subtle` API
+
+---
+
+## 🚀 Getting Started
+
+### 1. Prerequisites
+- Node.js (v18 or higher)
+- A [Supabase](https://supabase.com/) account
+- Git
+
+### 2. Configure Supabase Database
+You must set up the database schema and enable Realtime before running the app.
+1. Create a new Supabase project.
+2. Go to the **SQL Editor** in your Supabase dashboard.
+3. Copy and run the contents of `supabase_init.sql` (located in the root of this project).
+   - *This creates the `profiles`, `conversations`, and `messages` tables, alongside the strict Row-Level Security (RLS) policies.*
+4. Disable "Confirm Email" in the Supabase Authentication settings to bypass SMTP limits during local testing.
+
+### 3. Environment Variables
+Create a `.env.local` file in the root of the project and add your Supabase credentials:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 4. Install & Run
+Run the following commands in your terminal:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+# Install dependencies
+npm install
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+# Start the development server
+npm run dev
+```
 
-## Learn More
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Testing the App Locally
+Because the app relies heavily on browser-native storage (IndexedDB) for secure cryptography, you must test between two different users using isolated sessions.
+1. Open normal Chrome. Register a user (e.g., "Zoro").
+2. Open an Incognito Window (or another browser). Register a 2nd user (e.g., "Pain").
+3. Start a new secure chat with the exact username.
+4. Input your Passphrase to unlock the keys, and start chatting securely!
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Resetting Data
+If you encounter testing ghost-sessions or need to clear the database, run `reset.sql` in the Supabase SQL editor to completely wipe the schema data and restart.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## License
+MIT License. Created by Jayesh.
