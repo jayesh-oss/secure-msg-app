@@ -56,7 +56,7 @@ export default function NewConversationModal({ onClose }: { onClose: () => void 
           )}
           
           <Input 
-            placeholder="johndoe"
+            placeholder="username"
             value={username}
             onChange={(e) => setUsername(e.target.value)}
             disabled={loading}

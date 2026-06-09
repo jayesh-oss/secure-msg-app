@@ -111,7 +111,7 @@ export default function RegisterForm() {
         <Input 
           label="Username" 
           name="username" 
-          placeholder="johndoe" 
+          placeholder="username" 
           required 
           disabled={loading}
           value={formData.username}
